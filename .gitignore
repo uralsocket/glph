@@ -1,0 +1,10 @@
+.DS_Store
+build/
+dist/
+qa/
+*.xcarchive
+*.xcdistributionlogs
+*.p12
+*.p8
+*.key
+.env*
