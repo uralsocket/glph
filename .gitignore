@@ -8,3 +8,5 @@ qa/
 *.p8
 *.key
 .env*
+
+website/qa-*.html

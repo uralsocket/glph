@@ -57,7 +57,7 @@ Framebuffer совпадает с реальным backing store каждого 
 
 ## Сборка и проверки
 
-Требуются Xcode Command Line Tools и macOS 13+. Текущая поставка — arm64, проверенная на Apple M4 Pro / macOS 27.2. Intel и другие версии macOS отдельно не проверялись. Публичная сборка подписана Developer ID Application: Gleb Karavaev (XPPNSDA36S). Для локальной сборки по умолчанию используется ad-hoc подпись.
+Требуются Xcode Command Line Tools и macOS 13+. Текущая поставка — arm64, проверенная на Apple M4 Pro / macOS 27.2. Intel и другие версии macOS отдельно не проверялись. Публичная сборка подписана Developer ID Application: Gleb Karavaev (XPPNSDA36S) и прошла нотариализацию Apple. Для локальной сборки по умолчанию используется ad-hoc подпись.
 
 ```sh
 zsh scripts/build.sh
