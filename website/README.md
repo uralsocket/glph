@@ -10,4 +10,4 @@ WebGL 2 renders all occupied character cells in one instanced draw call on black
 
 No external fonts, analytics, libraries, movie files or API keys are required. macOS Menlo matches the native font; other platforms use their local monospace fallback.
 
-UI guidance adapted from unslop by @heydamir, CC BY 4.0: https://github.com/definitive-io/unslop
+UI guidance adapted from unslop by Damir Sokolovsky (@heydamir), CC BY 4.0: https://heydamir.design/unslop
