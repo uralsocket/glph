@@ -12,7 +12,7 @@ enum glphMain {
         do {
             if let i = args.firstIndex(of: "--snapshot"), args.count > i + 1 {
                 let renderer = try OrbitRenderer(bundle: .main)
-                if args.count > i + 2 { renderer.settings.scene = min(8, max(0, Int(args[i + 2]) ?? 0)) }
+                if args.count > i + 2 { renderer.settings.scene = SceneCatalog.validatedScene(Int(args[i + 2]) ?? 0) }
                 try renderer.snapshot(url: URL(fileURLWithPath: args[i + 1]))
                 print("Snapshot saved: \(args[i + 1])")
                 return
@@ -70,8 +70,15 @@ enum glphMain {
         let renderer = try OrbitRenderer(bundle: .main)
         var report: [String: Any] = ["device": renderer.device.name, "resolution": "1920x1080", "frameRateTarget": 15]
         let scene = OrbitScene()
+        for storedScene in [-1, 4, 5, 6, 7, 8, Int.max] {
+            var stored = OrbitSettings(); stored.scene = storedScene
+            guard stored.validated.scene == 0 else {
+                throw OrbitError.unavailable("Удалённая сцена не заменена Солнечной системой.")
+            }
+        }
+        report["removedSceneMigrationPassed"] = true
         var count = 0
-        for sceneID in 0...8 {
+        for sceneID in SceneCatalog.titles.indices {
             for size in [SIMD2<Float>(320, 240), SIMD2<Float>(1920, 1080), SIMD2<Float>(1080, 1920)] {
                 var settings = OrbitSettings(); settings.scene = sceneID
                 let frame = scene.frame(size: size, cell: .init(7.2, 12), time: 25, settings: settings)
@@ -114,7 +121,7 @@ enum glphMain {
         _ = clock.tick(now: 20, speed: 4, paused: false)
         let elapsed = clock.tick(now: 20.1, speed: 0.25, paused: false)
         guard abs(elapsed-0.525) < 0.0001 else { throw OrbitError.unavailable("Общий ползунок скорости не прошёл проверку времени.") }
-        for sceneID in 0...8 {
+        for sceneID in SceneCatalog.titles.indices {
             var settings = OrbitSettings(); settings.scene = sceneID
             let a = scene.frame(size: SIMD2(1920,1080),cell: SIMD2(7,12),time: 0,settings: settings)
             let b = scene.frame(size: SIMD2(1920,1080),cell: SIMD2(7,12),time: 10,settings: settings)
@@ -123,7 +130,7 @@ enum glphMain {
             }
         }
         report["universalSpeedClockPassed"] = true
-        report["animatedScenesPassed"] = 9
+        report["animatedScenesPassed"] = SceneCatalog.titles.count
         report["saturnRingAxisConsistencyPassed"] = true
         report["overviewMoonOrbitsAbsent"] = true
         report["measuredFrames"] = cpu.count
@@ -329,7 +336,7 @@ enum glphMain {
                 pass.colorAttachments[0].texture = texture
                 pass.colorAttachments[0].loadAction = .clear; pass.colorAttachments[0].storeAction = .store
                 pass.colorAttachments[0].clearColor = MTLClearColorMake(0,0,0,1)
-                for sceneID in [0,2,3,4,5,6,7,8] {
+                for sceneID in SceneCatalog.titles.indices {
                     renderer.settings.scene = sceneID; renderer.settings.speed = 1
                     var cpu: [Double] = [], gpu: [Double] = []
                     for i in 0..<140 {

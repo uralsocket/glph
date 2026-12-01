@@ -14,7 +14,7 @@ struct OrbitSettings: Codable, Equatable {
     // Bound all persisted values, including values written by older builds.
     var validated: OrbitSettings {
         var s = self
-        s.scene = min(8, max(0, s.scene))
+        s.scene = SceneCatalog.validatedScene(s.scene)
         s.cellSize = s.cellSize.isFinite ? min(20, max(8, s.cellSize)) : 12
         s.speed = s.speed.isFinite ? min(4, max(0.25, s.speed)) : 1
         s.theme = min(2, max(0, s.theme))
@@ -53,18 +53,16 @@ enum SettingsStore {
 }
 
 enum SceneCatalog {
-    static let titles = ["Солнечная система", "Земля", "Юпитер", "Сатурн", "Акула", "Координаты", "Рука", "Портрет", "Прикосновение"]
+    static let titles = ["Солнечная система", "Земля", "Юпитер", "Сатурн"]
     static let descriptions = [
         "Восемь планет · Общая орбитальная плоскость",
         "Земля и Луна · Облака, материки и полярные льды",
         "Юпитер · Полосы атмосферы и четыре спутника",
-        "Сатурн · Кольца, наклон оси и шесть спутников",
-        "Плавное движение · Объёмная форма из символов",
-        "Поток на координатной сетке · Свет только в символах",
-        "Жест и движение пальцев · Процедурная геометрия",
-        "Скульптурный портрет · Фосфорные символы",
-        "Лицо и рука · Движение навстречу"
+        "Сатурн · Кольца, наклон оси и шесть спутников"
     ]
+    static func validatedScene(_ value: Int) -> Int {
+        titles.indices.contains(value) ? value : 0
+    }
     static let planetIndices = [2, 4, 5]
 }
 

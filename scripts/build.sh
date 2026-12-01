@@ -28,7 +28,7 @@ xcrun swiftc "${COMMON[@]}" -parse-as-library -module-name glph "${CORE[@]}" Sou
 python3 - "$APP_DIR" "$SAVER_DIR" <<'PY'
 import plistlib, pathlib, sys
 app, saver = map(pathlib.Path, sys.argv[1:])
-common = dict(CFBundleDevelopmentRegion='ru', CFBundleShortVersionString='0.3.0', CFBundleVersion='4', LSMinimumSystemVersion='13.0', NSHighResolutionCapable=True)
+common = dict(CFBundleDevelopmentRegion='ru', CFBundleShortVersionString='0.3.1', CFBundleVersion='5', LSMinimumSystemVersion='13.0', NSHighResolutionCapable=True)
 for destination, values in [
     (app, dict(CFBundleName='glph', CFBundleDisplayName='glph', CFBundleIdentifier='local.glph.app', CFBundleExecutable='glph', CFBundlePackageType='APPL', CFBundleIconFile='glph', LSUIElement=True, NSPrincipalClass='NSApplication')),
     (saver, dict(CFBundleName='glph', CFBundleIdentifier='local.glph.saver', CFBundleExecutable='glphSaver', CFBundlePackageType='BNDL', NSPrincipalClass='glphSaverView'))

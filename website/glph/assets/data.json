@@ -1,20 +1,4 @@
 {
-  "form-7.bin.gz": {
-    "bytes": 598800,
-    "compressed": 236093
-  },
-  "form-6.bin.gz": {
-    "bytes": 780320,
-    "compressed": 305211
-  },
-  "form-4.bin.gz": {
-    "bytes": 874560,
-    "compressed": 317773
-  },
-  "form-8.bin.gz": {
-    "bytes": 1379120,
-    "compressed": 561051
-  },
   "materials.bin.gz": {
     "bytes": 1990656,
     "compressed": 1500357

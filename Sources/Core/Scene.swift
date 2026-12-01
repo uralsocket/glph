@@ -62,7 +62,6 @@ final class OrbitScene {
     private var bodyRadii = [Float](repeating: 0, count: 8)
     private let dim = SIMD3<Float>(0.25, 0.29, 0.30)
     private let gold = SIMD3<Float>(0.90, 0.73, 0.39)
-    private let forms = ProceduralForms()
     private var camera = SceneCamera(yaw: 0.35, elevation: 0.52)
     private(set) var saturnAxisOnScreen = SIMD3<Float>.zero
     private(set) var saturnRingNormalOnScreen = SIMD3<Float>.zero
@@ -78,7 +77,7 @@ final class OrbitScene {
 
     @discardableResult
     func prepareFrame(size: SIMD2<Float>, cell: SIMD2<Float>, time: Double, settings: OrbitSettings) -> Int {
-        self.settings = settings
+        self.settings = settings.validated
         columns = max(1, Int(size.x / cell.x)); rows = max(1, Int(size.y / cell.y))
         aspect = cell.x / cell.y
         let count = columns * rows
@@ -100,14 +99,9 @@ final class OrbitScene {
         let yaw = Float(settings.rotateCamera ? 0.35 + time*0.065 : 0.35)
         let elevation = Float(settings.rotateCamera ? 0.52 + sin(time*0.055)*0.20 : 0.52)
         camera = SceneCamera(yaw: yaw, elevation: elevation)
-        if settings.scene == 0 { system(time: time) }
-        else if settings.scene < 4 { closeup(SceneCatalog.planetIndices[settings.scene-1], time: time) }
-        else {
-            forms.draw(scene: settings.scene, time: Float(time), columns: columns, rows: rows, aspect: aspect,
-                       rotate: settings.rotateCamera) { x, y, glyph, color, depth in
-                self.put(x, y, glyph, color, priority: depth)
-            }
-        }
+        let sceneID = self.settings.scene
+        if sceneID == 0 { system(time: time) }
+        else { closeup(SceneCatalog.planetIndices[sceneID-1], time: time) }
         return occupiedCount
     }
 

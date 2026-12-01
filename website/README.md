@@ -2,7 +2,7 @@
 
 `glph/` is a dependency-free static page for https://gleb.day/glph/.
 
-Run `python3 scripts/export-web.py` from the app root to regenerate the binary samples from the native Swift procedural generators. Assets contain points, normals, articulation parameters and procedural surface materials, never rendered frames or photographs. Each model loads on demand and is cached for the session.
+Run `python3 scripts/export-web.py` from the app root to regenerate the procedural surface materials from the native Swift generator. The shared material maps load once and are cached for all four scenes: Solar system, Earth, Jupiter and Saturn. Assets contain no rendered frames or photographs.
 
 Run `python3 -m http.server 8765 --directory website --bind 127.0.0.1` from the app root and open http://127.0.0.1:8765/glph/.
 

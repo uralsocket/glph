@@ -342,8 +342,8 @@ final class AppController: NSObject, NSApplicationDelegate, NSWindowDelegate {
         statusLabel?.stringValue = desktops.isEmpty ? "Обои выключены" : settings.paused ? "Обои на паузе" : "Обои на \(desktops.count) экранах"
         if ProcessInfo.processInfo.isLowPowerModeEnabled { statusLabel?.stringValue += "\nЭкономия энергии" }
         sceneDetails?.stringValue = SceneCatalog.descriptions[settings.scene]
-        rotateControl?.isEnabled = settings.scene != 5
-        namesControl?.isEnabled = settings.scene < 4
+        rotateControl?.isEnabled = true
+        namesControl?.isEnabled = true
     }
 
     private var bundledSaverURL: URL { Bundle.main.bundleURL.appendingPathComponent("Contents/Resources/glph.saver") }
